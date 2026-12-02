@@ -77,7 +77,7 @@ export const HeritageManifesto: React.FC = () => {
             <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0B2C59] leading-[1.08]">
               Built on Engineering Discipline.{' '}
               <span className="font-serif italic font-semibold text-[#1496A8]">
-                Trusted for 20+ Years.
+                Trusted for 25+ Years.
               </span>
             </h2>
 
@@ -101,7 +101,7 @@ export const HeritageManifesto: React.FC = () => {
 
             <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-4 border-t border-[#0B2C59]/15">
               <div>
-                <div className="font-display text-xl sm:text-2xl font-extrabold text-[#0B2C59]">20+</div>
+                <div className="font-display text-xl sm:text-2xl font-extrabold text-[#0B2C59]">25+</div>
                 <div className="text-[11px] sm:text-xs text-[#4A5E7A] font-medium">Years Active</div>
               </div>
               <div>
@@ -149,28 +149,25 @@ export const HeritageManifesto: React.FC = () => {
               return (
                 <div
                   key={pillar.id}
-                  className={`rounded-xl border transition-all overflow-hidden ${
-                    active
+                  className={`rounded-xl border transition-all overflow-hidden ${active
                       ? 'bg-[#0B2C59] text-white border-[#0B2C59] shadow-xl shadow-[#0B2C59]/15'
                       : 'bg-white hover:bg-[#EFF4F9] text-[#0B2C59] border-[#0B2C59]/12'
-                  }`}
+                    }`}
                 >
                   <button
                     onClick={() => setActivePillar(pillar.id)}
                     className="w-full text-left p-4 flex items-center gap-3.5 cursor-pointer"
                   >
                     <div
-                      className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 font-mono text-xs font-bold ${
-                        active ? 'bg-[#1496A8] text-white' : 'bg-[#EFF4F9] text-[#0B2C59]'
-                      }`}
+                      className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 font-mono text-xs font-bold ${active ? 'bg-[#1496A8] text-white' : 'bg-[#EFF4F9] text-[#0B2C59]'
+                        }`}
                     >
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div
-                        className={`font-mono text-[10px] tracking-widest uppercase ${
-                          active ? 'text-[#5CD9E8]' : 'text-[#5A6E8C]'
-                        }`}
+                        className={`font-mono text-[10px] tracking-widest uppercase ${active ? 'text-[#5CD9E8]' : 'text-[#5A6E8C]'
+                          }`}
                       >
                         Pillar {pillar.index}
                       </div>
@@ -179,9 +176,8 @@ export const HeritageManifesto: React.FC = () => {
                       </div>
                     </div>
                     <ChevronDown
-                      className={`w-4 h-4 lg:hidden transition-transform shrink-0 ${
-                        active ? 'rotate-180 text-[#5CD9E8]' : 'text-[#5A6E8C]'
-                      }`}
+                      className={`w-4 h-4 lg:hidden transition-transform shrink-0 ${active ? 'rotate-180 text-[#5CD9E8]' : 'text-[#5A6E8C]'
+                        }`}
                     />
                   </button>
 

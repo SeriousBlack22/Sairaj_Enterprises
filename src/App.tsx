@@ -75,49 +75,49 @@ export function App() {
     icon: typeof Building2;
     badge: string;
   }> = [
-    {
-      view: 'works',
-      title: '20 Landmark Works',
-      subtitle: 'Hospitals, Universities, MHADA, Roads & Sheds',
-      icon: Building2,
-      badge: '01–20 Ledger',
-    },
-    {
-      view: 'footprint',
-      title: '12 Clients & Geo Map',
-      subtitle: 'TIFR, MSC Bank, BTRA & 9 Mumbai/MMR Societies',
-      icon: MapPin,
-      badge: 'Interactive Map',
-    },
-    {
-      view: 'transformations',
-      title: 'Before & After Lab',
-      subtitle: 'Slide real site photos from RCC shell to handover',
-      icon: Layers,
-      badge: 'Live Caliper',
-    },
-    {
-      view: 'estimator',
-      title: 'Scope & BOQ Planner',
-      subtitle: 'Configure project size & send brief on WhatsApp',
-      icon: Calculator,
-      badge: 'Instant Brief',
-    },
-    {
-      view: 'heritage',
-      title: 'Heritage & QA Charter',
-      subtitle: '20+ years engineering standards & founder profile',
-      icon: ShieldCheck,
-      badge: '4 QA Pillars',
-    },
-    {
-      view: 'gallery',
-      title: 'Site Photo Archive',
-      subtitle: '12 verified field photographs across 4 sectors',
-      icon: Camera,
-      badge: 'Lightbox',
-    },
-  ];
+      {
+        view: 'works',
+        title: '20 Landmark Works',
+        subtitle: 'Hospitals, Universities, MHADA, Roads & Sheds',
+        icon: Building2,
+        badge: '01–20 Ledger',
+      },
+      {
+        view: 'footprint',
+        title: '12 Clients & Geo Map',
+        subtitle: 'TIFR, MSC Bank, BTRA & 9 Mumbai/MMR Societies',
+        icon: MapPin,
+        badge: 'Interactive Map',
+      },
+      {
+        view: 'transformations',
+        title: 'Before & After Lab',
+        subtitle: 'Slide real site photos from RCC shell to handover',
+        icon: Layers,
+        badge: 'Live Caliper',
+      },
+      {
+        view: 'estimator',
+        title: 'Scope & BOQ Planner',
+        subtitle: 'Configure project size & send brief on WhatsApp',
+        icon: Calculator,
+        badge: 'Instant Brief',
+      },
+      {
+        view: 'heritage',
+        title: 'Heritage & QA Charter',
+        subtitle: '25+ years engineering standards & founder profile',
+        icon: ShieldCheck,
+        badge: '4 QA Pillars',
+      },
+      {
+        view: 'gallery',
+        title: 'Site Photo Archive',
+        subtitle: '12 verified field photographs across 4 sectors',
+        icon: Camera,
+        badge: 'Lightbox',
+      },
+    ];
 
   return (
     <div className="min-h-screen w-full overflow-x-clip bg-[#071A36] text-[#F4F7FB]">

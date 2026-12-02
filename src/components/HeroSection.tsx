@@ -152,7 +152,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="flex items-center justify-between py-2 px-3.5 sm:px-4 rounded-lg bg-[#0B2C59]/70 backdrop-blur-md border border-[#2CC5D8]/25 font-mono text-[10px] sm:text-[11px] text-[#B7C6DB] mb-6 sm:mb-8">
           <div className="flex items-center gap-2 sm:gap-3 truncate">
             <span className="inline-block w-2 h-2 rounded-full bg-[#2CC5D8] animate-pulse shrink-0" />
-            <span className="text-[#F4F7FB] truncate">SAIRAJ ENTERPRISES · 20+ YRS LEGACY</span>
+            <span className="text-[#F4F7FB] truncate">SAIRAJ ENTERPRISES · 25+ YRS LEGACY</span>
           </div>
           <div className="flex items-center gap-6 shrink-0">
             <span>
@@ -306,7 +306,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-8 mt-8 sm:mt-14">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
           {[
-            { value: '20+ Yrs', label: 'Field Experience', sub: 'Leadership Track Record' },
+            { value: '25+ Yrs', label: 'Field Experience', sub: 'Leadership Track Record' },
             { value: '3.96L+', label: 'Sq. Ft. Built-Up', sub: 'Hospitals, Hostels & Banks' },
             { value: '25.5+ Km', label: 'Road Networks', sub: 'Incl. 22 km Campus Road' },
             { value: '12+ Clients', label: 'Mumbai & MMR', sub: 'TIFR, BTRA, MSCB & CHS' },

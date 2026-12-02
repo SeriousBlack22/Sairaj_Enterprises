@@ -54,7 +54,7 @@ export const COMPANY_INFO = {
   phoneDisplay: '+91 73856 34097',
   phoneRaw: '7385634097',
   whatsappNumber: '917385634097',
-  experienceYears: '20+',
+  experienceYears: '25+',
   landmarkCount: 20,
   documentedSqFt: '3,96,000+',
   documentedRoadsKm: '25.5+',

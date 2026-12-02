@@ -131,7 +131,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onOpenInquiry }) =
 
           <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-[#93A6C0] text-center sm:text-left">
             <div>© {new Date().getFullYear()} Sairaj Enterprises. All Rights Reserved.</div>
-            <div>20+ Years · {COMPANY_INFO.documentedSqFt} Sq. Ft. Built · Maharashtra, India</div>
+            <div>25+ Years · {COMPANY_INFO.documentedSqFt} Sq. Ft. Built · Maharashtra, India</div>
           </div>
         </div>
       </footer>
