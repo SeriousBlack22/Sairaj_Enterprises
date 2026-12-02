@@ -201,7 +201,7 @@
         <input
           id="qrUrlInput"
           class="url-input"
-          value="https://sairaj-enterprises.vercel.app"
+          value="https://sairaj-enterprises-taupe.vercel.app"
           title="QR Code Target URL"
         />
         <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
@@ -234,20 +234,20 @@
         return `
           <div class="card-slot">
             <div class="vcard bp-light" style="display:flex;">
-              <div style="flex:1;padding:5.5mm 4.5mm 5mm 6mm;display:flex;flex-direction:column;justify-content:space-between;">
-                <img src="/assets/logo/sairaj-logo-light.svg" style="height:11.5mm;width:auto;align-self:flex-start;" />
-                <div>
-                  <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:13.5pt;color:#0B2C59;letter-spacing:-0.01em;line-height:1.1;">${CARD.name}</div>
-                  <div style="font-family:'JetBrains Mono',monospace;font-size:6.8pt;color:#1496A8;text-transform:uppercase;letter-spacing:0.13em;margin-top:1mm;font-weight:600;">${CARD.title}</div>
-                  <div style="margin-top:2.8mm;padding-top:2.4mm;border-top:0.25mm solid rgba(11,44,89,0.14);font-size:7.6pt;color:#1E3557;line-height:1.6;font-family:'JetBrains Mono',monospace;">
+              <div style="flex:1;padding:4.8mm 4.5mm 4.5mm 5.8mm;display:flex;flex-direction:column;justify-content:space-between;min-width:0;">
+                <img src="/assets/logo/sairaj-logo-light.svg" style="height:9.8mm;width:auto;align-self:flex-start;" />
+                <div style="margin-top:2mm;">
+                  <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:10.4pt;color:#0B2C59;letter-spacing:-0.01em;line-height:1.15;white-space:nowrap;">${CARD.name}</div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:6.2pt;color:#1496A8;text-transform:uppercase;letter-spacing:0.12em;margin-top:0.8mm;font-weight:600;">${CARD.title}</div>
+                  <div style="margin-top:2.4mm;padding-top:2mm;border-top:0.25mm solid rgba(11,44,89,0.14);font-size:7.2pt;color:#1E3557;line-height:1.65;font-family:'JetBrains Mono',monospace;">
                     <div><strong>M:</strong> ${CARD.phone}</div>
                     <div><strong>E:</strong> ${CARD.email}</div>
                   </div>
                 </div>
               </div>
-              <div style="width:19mm;background:linear-gradient(180deg,#0B2C59 0%,#071A36 100%);border-left:1.1mm solid #1496A8;padding:4.2mm 2mm;display:flex;flex-direction:column;justify-content:space-between;align-items:center;color:#fff;">
-                <img src="/assets/logo/sairaj-icon-mark.svg" style="width:11.5mm;height:auto;" />
-                <div style="writing-mode:vertical-rl;transform:rotate(180deg);font-family:'JetBrains Mono',monospace;font-size:5.8pt;letter-spacing:0.2em;color:#5CD9E8;text-transform:uppercase;">
+              <div style="width:17.5mm;background:linear-gradient(180deg,#0B2C59 0%,#071A36 100%);border-left:1mm solid #1496A8;padding:4mm 2mm;display:flex;flex-direction:column;justify-content:space-between;align-items:center;color:#fff;flex-shrink:0;">
+                <img src="/assets/logo/sairaj-icon-mark.svg" style="width:10.5mm;height:auto;" />
+                <div style="writing-mode:vertical-rl;transform:rotate(180deg);font-family:'JetBrains Mono',monospace;font-size:5.6pt;letter-spacing:0.2em;color:#5CD9E8;text-transform:uppercase;">
                   25+ YRS LEGACY
                 </div>
               </div>
@@ -257,29 +257,30 @@
       }
 
       function buildBackHtml(qrUrl) {
-        const encoded = encodeURIComponent(qrUrl || "https://sairaj-enterprises.vercel.app");
+        const cleanUrl = qrUrl || "https://sairaj-enterprises-taupe.vercel.app";
+        const encoded = encodeURIComponent(cleanUrl);
         const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&color=0B2C59&bgcolor=FFFFFF&data=${encoded}`;
         return `
           <div class="card-slot">
-            <div class="vcard bp-dark" style="padding:5.2mm 6.2mm;display:flex;flex-direction:column;justify-content:space-between;color:#F4F7FB;">
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:3mm;">
-                <div>
-                  <img src="/assets/logo/sairaj-logo-dark.svg" style="height:10mm;width:auto;" />
-                  <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:9.5pt;color:#5CD9E8;margin-top:1.2mm;">
+            <div class="vcard bp-dark" style="padding:4.8mm 5.8mm;display:flex;flex-direction:column;justify-content:space-between;color:#F4F7FB;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:3.5mm;">
+                <div style="min-width:0;">
+                  <img src="/assets/logo/sairaj-logo-dark.svg" style="height:9.2mm;width:auto;" />
+                  <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:9.2pt;color:#5CD9E8;margin-top:1.2mm;">
                     Building a Legacy · Est. 25+ Years
                   </div>
-                  <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:7.8pt;color:#FFFFFF;letter-spacing:0.02em;margin-top:2.4mm;">
+                  <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:7.4pt;color:#FFFFFF;letter-spacing:0.01em;margin-top:2.2mm;line-height:1.35;">
                     ${CARD.slogan}
                   </div>
                 </div>
-                <div style="background:#FFFFFF;padding:1.4mm;border-radius:1.8mm;display:inline-flex;flex-direction:column;align-items:center;shrink:0;">
-                  <img src="${qrSrc}" alt="QR Code" style="width:14.5mm;height:14.5mm;display:block;" />
-                  <span style="font-family:'JetBrains Mono',monospace;font-size:5pt;color:#0B2C59;margin-top:0.8mm;font-weight:700;letter-spacing:0.08em;">SCAN PROFILE</span>
+                <div style="background:#FFFFFF;padding:1.4mm;border-radius:1.8mm;display:inline-flex;flex-direction:column;align-items:center;flex-shrink:0;">
+                  <img src="${qrSrc}" alt="QR Code" style="width:14mm;height:14mm;display:block;" />
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:4.8pt;color:#0B2C59;margin-top:0.7mm;font-weight:700;letter-spacing:0.08em;">SCAN PROFILE</span>
                 </div>
               </div>
-              <div style="border-top:0.25mm solid rgba(44,197,216,0.3);padding-top:2.2mm;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:6pt;color:#B7C6DB;letter-spacing:0.06em;">
+              <div style="border-top:0.25mm solid rgba(44,197,216,0.3);padding-top:2mm;display:flex;justify-content:space-between;align-items:center;gap:3mm;font-family:'JetBrains Mono',monospace;font-size:5.2pt;color:#B7C6DB;letter-spacing:0.04em;">
                 <span>HEALTHCARE · EDUCATION · GOVT · ROADS · CHS</span>
-                <span style="color:#2CC5D8;font-weight:700;">MUMBAI · MH</span>
+                <span style="color:#2CC5D8;font-weight:700;white-space:nowrap;">MUMBAI · MH</span>
               </div>
             </div>
           </div>
