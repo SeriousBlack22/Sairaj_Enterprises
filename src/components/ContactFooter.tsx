@@ -75,7 +75,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onOpenInquiry }) =
             <div className="space-y-4">
               <SairajLogo variant="dark" className="h-11 sm:h-12 w-auto" />
               <p className="text-xs text-[#93A6C0] leading-relaxed">
-                Sairaj Enterprises — Building a Legacy. Over 20 years of civil, institutional,
+                Sairaj Enterprises — Building a Legacy. Over 25+ years of civil, institutional,
                 healthcare, educational, and residential infrastructure excellence.
               </p>
             </div>
