@@ -49,7 +49,7 @@ export interface GalleryPhoto {
 export const COMPANY_INFO = {
   name: 'Sairaj Enterprises',
   tagline: 'Building a Legacy',
-  founder: 'Rajendra B Borse',
+  founder: 'Er. Rajendra B Borse',
   email: 'enterprisessairaj72@gmail.com',
   phoneDisplay: '+91 73856 34097',
   phoneRaw: '7385634097',
