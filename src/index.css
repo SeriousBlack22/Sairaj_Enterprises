@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-navy-deep: #071A36;
+  --color-navy-primary: #0B2C59;
+  --color-navy-card: #0F274B;
+  --color-alabaster: #FAF9F6;
+  --color-ice: #EFF4F9;
+  --color-teal: #1496A8;
+  --color-cyan-bright: #2CC5D8;
+  --color-muted-slate: #93A6C0;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #071A36;
+    color: #F4F7FB;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #071A36;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1B3D6E;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #1496A8;
+  }
+
+  /* Touch-friendly range slider thumb for mobile */
+  input[type="range"] {
+    height: 28px;
+  }
+}
+
+/* Hide scrollbars for horizontal mobile swipe strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Architectural blueprint grid overlays */
+.bg-blueprint-grid {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(44, 197, 216, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(44, 197, 216, 0.065) 1px, transparent 1px);
+}
+
+.bg-blueprint-grid-light {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(11, 44, 89, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 44, 89, 0.055) 1px, transparent 1px);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0B2C59 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  section {
+    break-inside: avoid;
+    background: #ffffff !important;
+    color: #0B2C59 !important;
+    border-color: #cbd5e1 !important;
+  }
+}

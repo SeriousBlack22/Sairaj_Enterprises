@@ -1,0 +1,30 @@
+<svg viewBox="0 0 525 156" xmlns="http://www.w3.org/2000/svg">
+  <!-- Left Tower (Ice White) -->
+  <path d="M16 126 C26 112 44 107 66 105 L66 26 L112 4 L129 17 L129 105 C110 107 104 115 129 126 Z" fill="#F4F7FB"/>
+  <path d="M110 10 L115 14 L115 105 L110 105 Z" fill="#0B2C59"/>
+  <rect x="79" y="36" width="10.5" height="9.5" rx="1.2" fill="#0B2C59"/>
+  <rect x="79" y="54" width="10.5" height="9.5" rx="1.2" fill="#0B2C59"/>
+  <rect x="79" y="72" width="10.5" height="9.5" rx="1.2" fill="#0B2C59"/>
+
+  <!-- Curved Right Tower (Bright Blueprint Cyan) -->
+  <path d="M135 105 L135 49 L156 49 L156 27 C177 17 198 17 217 25 L209 105 Z" fill="#2CC5D8"/>
+  <path d="M168 38 C184 36 198 37 210 41 L209 48 C197 45 184 44 168 46 Z" fill="#0B2C59"/>
+  <path d="M168 53 C183 51 196 52 207 56 L206 62 C195 59 183 58 168 60 Z" fill="#0B2C59"/>
+  <path d="M168 67 C182 65 194 66 204 70 L203 76 C193 73 182 72 168 74 Z" fill="#0B2C59"/>
+  <path d="M168 81 C180 79 192 80 201 83 L200 88 C191 86 180 85 168 86 Z" fill="#0B2C59"/>
+
+  <!-- Unified Sweeping Architectural Datum Ribbon connecting Towers -> Wordmark -->
+  <path d="M12 132 C84 114 148 112 216 122 C258 128 286 116 308 114 L502 114 L502 116.5 L308 116.5 C276 120 250 142 198 134 C138 125 76 126 12 136 Z" fill="#F4F7FB"/>
+  <path d="M120 129 C164 139 218 142 266 127 C234 147 174 146 114 132 Z" fill="#2CC5D8"/>
+
+  <g transform="translate(324, 15)">
+    <path d="M12 0 H84 L77 12 H16 C13 12 12 13 12 15 V17 C12 18.5 13 19.5 16 19.5 H70 C79 19.5 84 24 84 31.5 V34 C84 41.5 79 46 70 46 H0 L7 34 H68 C71 34 72 33 72 31.2 V30.2 C72 28.5 71 27.5 68 27.5 H14 C5 27.5 0 23 0 15.5 V12 C0 4.5 5 0 12 0 Z" fill="#2CC5D8"/>
+    <path fill-rule="evenodd" d="M0 50 H66 C76 50 82 54.5 82 61.5 V62.5 C82 68.5 77.5 72 69 73.5 L83 92 H67 L55 74.5 H14 V92 H0 V50 Z M14 60 V66 H63 C66.5 66 68 64.8 68 63 C68 61.2 66.5 60 63 60 H14 Z" fill="#2CC5D8"/>
+    <path fill-rule="evenodd" d="M98 14 H136 C145 14 150 19 150 28 V73 H137 V68 C132 71.5 125 73 116 73 H106 C97 73 92 68 92 60 V53 C92 45 97 40 106 40 H137 V29 C137 25.5 135 24 130 24 H95 L98 14 Z M137 49 H110 C106 49 104 51 104 54.5 V58.5 C104 62 106 64 110 64 H127 C133 64 137 60 137 54.5 V49 Z" fill="#2CC5D8"/>
+    <rect x="90" y="45.5" width="90" height="2" fill="#0B2C59"/>
+    <rect x="162" y="0" width="16" height="10" rx="2.5" fill="#2CC5D8"/>
+    <path d="M162 14 H178 V74 C178 86 170 92 156 92 H112 L117 81 H154 C160 81 162 78.5 162 72 V14 Z" fill="#2CC5D8"/>
+    <rect x="0" y="99" width="178" height="1.8" fill="#E2E8F0" opacity="0.32"/>
+    <text x="0" y="119" textLength="178" lengthAdjust="spacing" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-weight="700" font-size="16" fill="#E2E8F0">ENTERPRISES</text>
+  </g>
+</svg>

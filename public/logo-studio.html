@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sairaj Enterprises — Heritage Logo Evolution Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f4f6f9;
+        --surface: #ffffff;
+        --border: rgba(11, 34, 68, 0.12);
+        --primary: #0b2c59;
+        --accent: #1496a8;
+        --accent-soft: rgba(20, 150, 168, 0.12);
+        --ink: #0b2c59;
+        --muted: #556275;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        transition: background 0.25s ease, color 0.25s ease;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 32px 24px 72px;
+      }
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 18px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 24px;
+      }
+      .badge {
+        display: inline-block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 600;
+      }
+      h1 {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(26px, 3.6vw, 38px);
+        margin: 10px 0 6px;
+        letter-spacing: -0.02em;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0;
+        max-width: 680px;
+        line-height: 1.55;
+      }
+      .palette-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .pal-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 14px;
+        border-radius: 12px;
+        border: 1.5px solid var(--border);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .pal-btn.active {
+        border-color: var(--accent);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      }
+      .swatch {
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+      }
+      .ref-strip {
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: 16px;
+        padding: 14px 22px;
+        margin-bottom: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 12px 32px rgba(11, 34, 68, 0.05);
+      }
+      .card-head {
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .card-title {
+        font-family: "Syne", sans-serif;
+        font-size: 18px;
+        font-weight: 800;
+        margin: 0;
+      }
+      .card-tag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-weight: 600;
+      }
+      .stage-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      @media (max-width: 820px) {
+        .stage-row {
+          grid-template-columns: 1fr;
+        }
+      }
+      .stage {
+        padding: 36px 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 200px;
+        position: relative;
+      }
+      .stage-light {
+        background: #faf9f6;
+        border-right: 1px solid var(--border);
+      }
+      .stage-dark {
+        background: var(--primary);
+      }
+      .stage-label {
+        position: absolute;
+        top: 12px;
+        left: 14px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        opacity: 0.55;
+      }
+      .card-foot {
+        padding: 16px 24px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .rationale {
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--muted);
+        margin: 0;
+        max-width: 760px;
+      }
+      .dl-btn {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        padding: 9px 14px;
+        border-radius: 10px;
+        border: 1.5px solid var(--border);
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .dl-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="topbar">
+        <div>
+          <span class="badge">Precision Grid Remaster · Sairaj Enterprises</span>
+          <h1>Refined Logo Evolutions &amp; New Concepts</h1>
+          <p class="sub">
+            Re-proportioned the <strong>"a"</strong> in <em>Sai/Raj</em> to match the original's compact
+            mid-height balance, flush-aligned <strong>ENTERPRISES</strong> cleanly to the exact outer edges,
+            and added two elevated designer directions (Options 3 &amp; 4).
+          </p>
+        </div>
+
+        <div class="palette-bar" id="paletteBar">
+          <button class="pal-btn active" data-pal="heritage-teal">
+            <span class="swatch" style="background: linear-gradient(135deg, #0b2c59 50%, #1496a8 50%)"></span>
+            <span>Original Navy &amp; Teal</span>
+          </button>
+          <button class="pal-btn" data-pal="royal-cobalt">
+            <span class="swatch" style="background: linear-gradient(135deg, #091a36 50%, #22b8cf 50%)"></span>
+            <span>Midnight Cobalt &amp; Cyan</span>
+          </button>
+          <button class="pal-btn" data-pal="slate-copper">
+            <span class="swatch" style="background: linear-gradient(135deg, #1b2432 50%, #c86d3b 50%)"></span>
+            <span>Slate &amp; Copper</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="ref-strip">
+        <div style="display:flex;align-items:center;gap:16px;">
+          <img
+            src="/assets/logo/sairaj-logo-original.png"
+            alt="Original Sairaj PPTX Logo"
+            style="height:46px;background:#fff;padding:4px 8px;border-radius:8px;border:1px solid #e2e8f0;"
+          />
+          <div>
+            <div style="font-weight:700;font-size:13px;">Original Reference (Sairaj PPTX Logo)</div>
+            <div style="font-size:12px;color:var(--muted);">
+              Notice how the 'a' ends well above the 'j' hook, and ENTERPRISES aligns flush with S/R and j.
+            </div>
+          </div>
+        </div>
+        <a href="/" class="dl-btn">← Back to Website</a>
+      </div>
+
+      <div class="stack" id="conceptsStack"></div>
+    </div>
+
+    <script>
+      const PALETTES = {
+        "heritage-teal": {
+          bg: "#F4F6F9",
+          primary: "#0B2C59",
+          towerOnDark: "#F4F7FB",
+          accent: "#1496A8",
+          wordOnLight: "#1496A8",
+          wordOnDark: "#2CC5D8",
+          subOnLight: "#0B2C59",
+          subOnDark: "#E2E8F0",
+          cutLight: "#FAF9F6",
+          cutDark: "#0B2C59",
+          accentSoft: "rgba(20, 150, 168, 0.12)",
+        },
+        "royal-cobalt": {
+          bg: "#EFF4F9",
+          primary: "#091A36",
+          towerOnDark: "#F1F6FA",
+          accent: "#22B8CF",
+          wordOnLight: "#0E86A8",
+          wordOnDark: "#38D0E8",
+          subOnLight: "#091A36",
+          subOnDark: "#CBD5E1",
+          cutLight: "#FAF9F6",
+          cutDark: "#091A36",
+          accentSoft: "rgba(34, 184, 207, 0.13)",
+        },
+        "slate-copper": {
+          bg: "#F6F3EE",
+          primary: "#1B2432",
+          towerOnDark: "#F7F4EE",
+          accent: "#C86D3B",
+          wordOnLight: "#C86D3B",
+          wordOnDark: "#E58B58",
+          subOnLight: "#1B2432",
+          subOnDark: "#E7E2D8",
+          cutLight: "#FAF9F6",
+          cutDark: "#1B2432",
+          accentSoft: "rgba(200, 109, 59, 0.13)",
+        },
+      };
+
+      let currentPal = "heritage-teal";
+
+      /**
+       * Precision 180 x 124 grid for the stacked "Sai / Raj" ligature:
+       * - S & R column: x = 0..84 (S: y=0..46, R: y=50..92)
+       * - Compact shared 'a': x = 94..150, y = 14..73 (ends cleanly ABOVE the 'j' hook at y=78..92!)
+       * - i/j column: x = 162..178 (dot y=0..10, stem y=14..78, hook x=110..178 at y=78..92)
+       * - Horizon split line across all glyphs at y=47..49
+       * - ENTERPRISES flush-aligned x=0..178 at y=118
+       */
+      function sairajWordmarkSvg(x, y, wordColor, subColor, cutColor, styleMode) {
+        const showDivider = styleMode === "horizon";
+        return `
+          <g transform="translate(${x}, ${y})">
+            <!-- S (Top-left: x=0..84, y=0..46) -->
+            <path d="M12 0 H84 L77 12 H16 C13 12 12 13 12 15 V17 C12 18.5 13 19.5 16 19.5 H70 C79 19.5 84 24 84 31.5 V34 C84 41.5 79 46 70 46 H0 L7 34 H68 C71 34 72 33 72 31.2 V30.2 C72 28.5 71 27.5 68 27.5 H14 C5 27.5 0 23 0 15.5 V12 C0 4.5 5 0 12 0 Z" fill="${wordColor}"/>
+
+            <!-- R (Bottom-left: x=0..84, y=50..92) -->
+            <path fill-rule="evenodd" d="M0 50 H66 C76 50 82 54.5 82 61.5 V62.5 C82 68.5 77.5 72 69 73.5 L83 92 H67 L55 74.5 H14 V92 H0 V50 Z M14 60 V66 H63 C66.5 66 68 64.8 68 63 C68 61.2 66.5 60 63 60 H14 Z" fill="${wordColor}"/>
+
+            <!-- Compact Shared 'a' (Middle: x=94..150, y=14..73 — well above j-hook!) -->
+            <path fill-rule="evenodd" d="M98 14 H136 C145 14 150 19 150 28 V73 H137 V68 C132 71.5 125 73 116 73 H106 C97 73 92 68 92 60 V53 C92 45 97 40 106 40 H137 V29 C137 25.5 135 24 130 24 H95 L98 14 Z M137 49 H110 C106 49 104 51 104 54.5 V58.5 C104 62 106 64 110 64 H127 C133 64 137 60 137 54.5 V49 Z" fill="${wordColor}"/>
+
+            <!-- Razor horizon split line matching the original Sai / Raj break -->
+            <rect x="90" y="45.5" width="90" height="2" fill="${cutColor}"/>
+
+            <!-- 'i' dot + 'j' descending stem & sleek hook (x=162..178, hook sweeps to x=112) -->
+            <rect x="162" y="0" width="16" height="10" rx="2.5" fill="${wordColor}"/>
+            <path d="M162 14 H178 V74 C178 86 170 92 156 92 H112 L117 81 H154 C160 81 162 78.5 162 72 V14 Z" fill="${wordColor}"/>
+
+            ${
+              showDivider
+                ? `<rect x="0" y="99" width="178" height="1.8" fill="${subColor}" opacity="0.28"/>`
+                : ""
+            }
+
+            <!-- ENTERPRISES aligned strictly x=0..178 -->
+            <text
+              x="0"
+              y="${showDivider ? 119 : 116}"
+              textLength="178"
+              lengthAdjust="spacing"
+              font-family="'Plus Jakarta Sans', sans-serif"
+              font-weight="700"
+              font-size="16"
+              fill="${subColor}"
+            >ENTERPRISES</text>
+          </g>
+        `;
+      }
+
+      const EVOLUTIONS = [
+        {
+          id: "evo-1",
+          name: "Option 1 · Exact Heritage Vector Remaster",
+          tag: "100% True to Original · Aligned Grid",
+          rationale:
+            "Faithfully preserves every element of your father's original mark—curved left tower with 3 square windows & white spine, trees, 4-louver right tower, road-swoosh prow—paired with the corrected compact 'a' in Sai/Raj and pixel-flush ENTERPRISES alignment.",
+          renderSvg: (p, onDark) => {
+            const tower = onDark ? p.towerOnDark : p.primary;
+            const cut = onDark ? p.cutDark : p.cutLight;
+            const word = onDark ? p.wordOnDark : p.wordOnLight;
+            const sub = onDark ? p.subOnDark : p.subOnLight;
+            return `<svg viewBox="0 0 525 156" width="460" height="136" xmlns="http://www.w3.org/2000/svg">
+              <!-- Left Landscaped Mound + Trees + Angled Tower -->
+              <path d="M10 132 C18 108 44 102 66 100 L66 26 L112 4 L129 17 L129 104 C108 106 104 114 139 132 C108 142 26 142 10 132 Z" fill="${tower}"/>
+              <circle cx="33" cy="97" r="6.5" fill="${tower}"/>
+              <rect x="31.5" y="101" width="3" height="7" fill="${tower}"/>
+              <circle cx="49" cy="91" r="8" fill="${tower}"/>
+              <rect x="47.5" y="96" width="3" height="7" fill="${tower}"/>
+              <!-- Vertical Spine -->
+              <path d="M110 10 L114 13 L114 105 L110 105 Z" fill="${cut}"/>
+              <!-- 3 Square Windows -->
+              <rect x="79" y="36" width="10.5" height="9.5" rx="1.5" fill="${cut}"/>
+              <rect x="79" y="54" width="10.5" height="9.5" rx="1.5" fill="${cut}"/>
+              <rect x="79" y="72" width="10.5" height="9.5" rx="1.5" fill="${cut}"/>
+
+              <!-- Curved Right Tower + Sweeping Base -->
+              <path d="M134 104 L134 49 L155 49 L155 27 C176 17 197 17 216 25 L208 100 C243 104 272 115 295 133 C252 143 170 142 141 127 C130 120 130 110 134 104 Z" fill="${tower}"/>
+              <path d="M168 38 C184 36 197 37 209 41 L208 48 C196 45 184 44 168 46 Z" fill="${cut}"/>
+              <path d="M168 53 C183 51 195 52 206 56 L205 62 C194 59 183 58 168 60 Z" fill="${cut}"/>
+              <path d="M168 67 C182 65 193 66 203 70 L202 76 C192 73 182 72 168 74 Z" fill="${cut}"/>
+              <path d="M168 81 C180 79 191 80 200 83 L199 88 C190 86 180 85 168 86 Z" fill="${cut}"/>
+              <path d="M145 109 C176 126 220 130 268 118 C228 135 178 134 141 115 Z" fill="${cut}"/>
+
+              ${sairajWordmarkSvg(324, 15, word, sub, cut, "clean")}
+            </svg>`;
+          },
+        },
+        {
+          id: "evo-2",
+          name: "Option 2 · Clean Aero-Architectural",
+          tag: "Refined Curves · Accent Spine & Swoosh",
+          rationale:
+            "Removes the tiny tree dots that blur at small sizes, replacing them with sleek terraced steps, and runs your brand accent color through the tower spine and sweeping road arc to visually tie the towers to the Sai/Raj wordmark.",
+          renderSvg: (p, onDark) => {
+            const tower = onDark ? p.towerOnDark : p.primary;
+            const acc = onDark ? p.wordOnDark : p.accent;
+            const cut = onDark ? p.cutDark : p.cutLight;
+            const word = onDark ? p.wordOnDark : p.wordOnLight;
+            const sub = onDark ? p.subOnDark : p.subOnLight;
+            return `<svg viewBox="0 0 525 156" width="460" height="136" xmlns="http://www.w3.org/2000/svg">
+              <!-- Left Tower + Clean Stepped Plinth -->
+              <path d="M14 132 C24 114 44 108 66 106 L66 26 L112 4 L129 17 L129 106 C108 108 104 116 139 132 C104 142 34 142 14 132 Z" fill="${tower}"/>
+              <path d="M26 106 L57 101 L57 106.5 L26 111.5 Z" fill="${acc}"/>
+              <path d="M110 10 L115 14 L115 105 L110 105 Z" fill="${acc}"/>
+              <rect x="79" y="36" width="11" height="9.5" fill="${cut}"/>
+              <rect x="79" y="54" width="11" height="9.5" fill="${cut}"/>
+              <rect x="79" y="72" width="11" height="9.5" fill="${cut}"/>
+
+              <!-- Curved Right Tower + Accent Highway Swoosh -->
+              <path d="M135 104 L135 49 L156 49 L156 27 C177 17 198 17 217 25 L209 100 C244 104 273 115 296 133 C253 143 171 142 142 127 C131 120 131 110 135 104 Z" fill="${tower}"/>
+              <path d="M168 38 C184 36 198 37 210 41 L209 48 C197 45 184 44 168 46 Z" fill="${cut}"/>
+              <path d="M168 53 C183 51 196 52 207 56 L206 62 C195 59 183 58 168 60 Z" fill="${cut}"/>
+              <path d="M168 67 C182 65 194 66 204 70 L203 76 C193 73 182 72 168 74 Z" fill="${cut}"/>
+              <path d="M168 81 C180 79 192 80 201 83 L200 88 C191 86 180 85 168 86 Z" fill="${cut}"/>
+              <path d="M144 109 C178 128 225 132 276 117 C234 137 180 136 140 116 Z" fill="${acc}"/>
+
+              ${sairajWordmarkSvg(324, 15, word, sub, cut, "clean")}
+            </svg>`;
+          },
+        },
+        {
+          id: "evo-3",
+          name: "Option 3 (Designer Upgrade) · Unified Skyline Ribbon",
+          tag: "Recommended · Seamless Icon-to-Wordmark Flow",
+          rationale:
+            "A subtle ₹10L-agency upgrade: the road swoosh beneath the dual-tone towers extends seamlessly rightward as an architectural horizon rule separating the stacked Sai/Raj emblem from ENTERPRISES—locking the entire logo onto one unified baseline.",
+          renderSvg: (p, onDark) => {
+            const tower = onDark ? p.towerOnDark : p.primary;
+            const acc = onDark ? p.wordOnDark : p.accent;
+            const cut = onDark ? p.cutDark : p.cutLight;
+            const word = onDark ? p.wordOnDark : p.wordOnLight;
+            const sub = onDark ? p.subOnDark : p.subOnLight;
+            return `<svg viewBox="0 0 525 156" width="460" height="136" xmlns="http://www.w3.org/2000/svg">
+              <!-- Left Tower (Primary) -->
+              <path d="M16 126 C26 112 44 107 66 105 L66 26 L112 4 L129 17 L129 105 C110 107 104 115 129 126 Z" fill="${tower}"/>
+              <path d="M110 10 L115 14 L115 105 L110 105 Z" fill="${cut}"/>
+              <rect x="79" y="36" width="10.5" height="9.5" rx="1.2" fill="${cut}"/>
+              <rect x="79" y="54" width="10.5" height="9.5" rx="1.2" fill="${cut}"/>
+              <rect x="79" y="72" width="10.5" height="9.5" rx="1.2" fill="${cut}"/>
+
+              <!-- Curved Right Tower (Accent) -->
+              <path d="M135 105 L135 49 L156 49 L156 27 C177 17 198 17 217 25 L209 105 Z" fill="${acc}"/>
+              <path d="M168 38 C184 36 198 37 210 41 L209 48 C197 45 184 44 168 46 Z" fill="${cut}"/>
+              <path d="M168 53 C183 51 196 52 207 56 L206 62 C195 59 183 58 168 60 Z" fill="${cut}"/>
+              <path d="M168 67 C182 65 194 66 204 70 L203 76 C193 73 182 72 168 74 Z" fill="${cut}"/>
+              <path d="M168 81 C180 79 192 80 201 83 L200 88 C191 86 180 85 168 86 Z" fill="${cut}"/>
+
+              <!-- Unified Sweeping Architectural Datum Ribbon connecting Towers -> Wordmark -->
+              <path d="M12 132 C84 114 148 112 216 122 C258 128 286 116 308 114 L502 114 L502 116.5 L308 116.5 C276 120 250 142 198 134 C138 125 76 126 12 136 Z" fill="${tower}"/>
+              <path d="M120 129 C164 139 218 142 266 127 C234 147 174 146 114 132 Z" fill="${acc}"/>
+
+              ${sairajWordmarkSvg(324, 15, word, sub, cut, "horizon")}
+            </svg>`;
+          },
+        },
+        {
+          id: "evo-4",
+          name: "Option 4 (Bonus Concept) · Sculpted Twin-Blade & Arch Crest",
+          tag: "Ultra-Modern Heritage · High Scalability",
+          rationale:
+            "Reinterprets the exact silhouette of your father's original logo (angled left high-rise + curved louver wing + road arch) with bold negative-space engineering geometry so it looks razor-sharp even as a tiny website favicon or embossed metal badge.",
+          renderSvg: (p, onDark) => {
+            const tower = onDark ? p.towerOnDark : p.primary;
+            const acc = onDark ? p.wordOnDark : p.accent;
+            const cut = onDark ? p.cutDark : p.cutLight;
+            const word = onDark ? p.wordOnDark : p.wordOnLight;
+            const sub = onDark ? p.subOnDark : p.subOnLight;
+            return `<svg viewBox="0 0 525 156" width="460" height="136" xmlns="http://www.w3.org/2000/svg">
+              <!-- Sculpted Left Fin Tower -->
+              <path d="M36 116 L60 22 L114 6 L114 112 L84 112 L84 42 L74 45 L62 116 Z" fill="${tower}"/>
+              <!-- Vertical Architectural Slit Windows -->
+              <rect x="94" y="28" width="9" height="14" fill="${acc}"/>
+              <rect x="94" y="49" width="9" height="14" fill="${acc}"/>
+              <rect x="94" y="70" width="9" height="14" fill="${acc}"/>
+
+              <!-- Sweeping Curved Right Wing with 3 Bold Louvers -->
+              <path d="M124 112 L124 38 C158 24 194 24 222 36 L208 112 Z" fill="${acc}"/>
+              <path d="M138 48 C162 41 186 41 206 47 L204 56 C185 51 162 51 138 57 Z" fill="${cut}"/>
+              <path d="M138 66 C161 60 183 60 202 65 L200 74 C182 69 161 69 138 74 Z" fill="${cut}"/>
+              <path d="M138 84 C159 79 180 79 198 83 L196 91 C179 88 159 88 138 92 Z" fill="${cut}"/>
+
+              <!-- Signature Road-Swoosh Horizon Base -->
+              <path d="M16 128 C78 106 164 108 262 132 C194 124 102 122 16 138 Z" fill="${tower}"/>
+              <path d="M68 132 C136 122 206 126 286 142 C214 139 144 137 68 139 Z" fill="${acc}"/>
+
+              ${sairajWordmarkSvg(324, 15, word, sub, cut, "clean")}
+            </svg>`;
+          },
+        },
+      ];
+
+      function render() {
+        const p = PALETTES[currentPal];
+        document.documentElement.style.setProperty("--bg", p.bg);
+        document.documentElement.style.setProperty("--primary", p.primary);
+        document.documentElement.style.setProperty("--accent", p.accent);
+        document.documentElement.style.setProperty("--ink", p.primary);
+        document.documentElement.style.setProperty("--accent-soft", p.accentSoft);
+
+        const stack = document.getElementById("conceptsStack");
+        stack.innerHTML = EVOLUTIONS.map((c) => {
+          const lightSvg = c.renderSvg(p, false);
+          const darkSvg = c.renderSvg(p, true);
+          return `
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title">${c.name}</h2>
+                <span class="card-tag">${c.tag}</span>
+              </div>
+              <div class="stage-row">
+                <div class="stage stage-light">
+                  <span class="stage-label" style="color:${p.primary}">Light Header / Paper</span>
+                  ${lightSvg}
+                </div>
+                <div class="stage stage-dark">
+                  <span class="stage-label" style="color:#fff">Dark Header / Site Board</span>
+                  ${darkSvg}
+                </div>
+              </div>
+              <div class="card-foot">
+                <p class="rationale">${c.rationale}</p>
+                <div style="display:flex;gap:10px;">
+                  <button class="dl-btn" onclick="downloadSvg('${c.id}', false)">Download Light SVG</button>
+                  <button class="dl-btn" onclick="downloadSvg('${c.id}', true)">Download Dark SVG</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      window.downloadSvg = (id, onDark) => {
+        const p = PALETTES[currentPal];
+        const c = EVOLUTIONS.find((x) => x.id === id);
+        if (!c) return;
+        const svgStr = c.renderSvg(p, onDark);
+        const blob = new Blob([svgStr], { type: "image/svg+xml" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `sairaj-${id}-${currentPal}-${onDark ? "dark" : "light"}.svg`;
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+
+      document.querySelectorAll("#paletteBar .pal-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#paletteBar .pal-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentPal = btn.dataset.pal;
+          render();
+        });
+      });
+
+      render();
+    </script>
+  </body>
+</html>

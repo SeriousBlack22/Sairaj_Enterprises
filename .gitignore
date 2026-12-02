@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Local & editor files
+.DS_Store
+*.local
+.vscode/*
+!.vscode/extensions.json
+
+# Environment & deployment
+.env
+.env.*
+.vercel
