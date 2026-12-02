@@ -113,7 +113,7 @@ export function App() {
       {
         view: 'gallery',
         title: 'Site Photo Archive',
-        subtitle: '12 verified field photographs across 4 sectors',
+        subtitle: 'Verified field photographs across all sectors',
         icon: Camera,
         badge: 'Lightbox',
       },

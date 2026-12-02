@@ -1,8 +1,35 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Expand, X, Camera } from 'lucide-react';
-import { GALLERY_PHOTOS, GalleryPhoto } from '../data/sairajData';
 
-const CATEGORIES: Array<'All' | GalleryPhoto['category']> = [
+type GalleryCategory =
+  | 'Institutional & RCC'
+  | 'Industrial Steel'
+  | 'Mumbai & Navi Mumbai CHS'
+  | 'Residential Craft'
+  | 'Site Execution';
+
+interface AutoGalleryPhoto {
+  id: string;
+  src: string;
+  category: GalleryCategory;
+}
+
+// Auto-discover EVERY photo inside src/assets/gallery/ (and subfolders)
+const RAW_GALLERY_MODULES = import.meta.glob<string>(
+  '/src/assets/gallery/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+  { eager: true, import: 'default' }
+);
+
+function mapFolderToCategory(folder: string): GalleryCategory {
+  const f = folder.toLowerCase();
+  if (f.includes('institutional')) return 'Institutional & RCC';
+  if (f.includes('industrial')) return 'Industrial Steel';
+  if (f.includes('chs') || f.includes('mumbai')) return 'Mumbai & Navi Mumbai CHS';
+  if (f.includes('residential')) return 'Residential Craft';
+  return 'Site Execution';
+}
+
+const CATEGORIES: Array<'All' | GalleryCategory> = [
   'All',
   'Institutional & RCC',
   'Industrial Steel',
@@ -11,13 +38,41 @@ const CATEGORIES: Array<'All' | GalleryPhoto['category']> = [
 ];
 
 export const SiteGallery: React.FC = () => {
-  const [activeCat, setActiveCat] = useState<'All' | GalleryPhoto['category']>('All');
+  const [activeCat, setActiveCat] = useState<'All' | GalleryCategory>('All');
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
+  const allPhotos = useMemo<AutoGalleryPhoto[]>(() => {
+    const seenSrc = new Set<string>();
+    const list: AutoGalleryPhoto[] = [];
+
+    for (const [path, src] of Object.entries(RAW_GALLERY_MODULES)) {
+      if (seenSrc.has(src)) continue;
+      seenSrc.add(src);
+      const parts = path.split('/');
+      const parentFolder = parts.length > 5 ? parts[parts.length - 2] : '';
+      list.push({
+        id: path,
+        src,
+        category: mapFolderToCategory(parentFolder),
+      });
+    }
+
+    return list.sort((a, b) => {
+      if (a.id.includes('multi-storey-rcc-brickwork')) return -1;
+      if (b.id.includes('multi-storey-rcc-brickwork')) return 1;
+      return a.id.localeCompare(b.id);
+    });
+  }, []);
+
+  const availableCategories = useMemo(() => {
+    const present = new Set(allPhotos.map((p) => p.category));
+    return CATEGORIES.filter((c) => c === 'All' || present.has(c)).concat(
+      present.has('Site Execution') ? ['Site Execution'] : []
+    );
+  }, [allPhotos]);
+
   const photos =
-    activeCat === 'All'
-      ? GALLERY_PHOTOS
-      : GALLERY_PHOTOS.filter((p) => p.category === activeCat);
+    activeCat === 'All' ? allPhotos : allPhotos.filter((p) => p.category === activeCat);
 
   useEffect(() => {
     if (lightboxIdx === null) return;
@@ -40,7 +95,7 @@ export const SiteGallery: React.FC = () => {
           <div className="space-y-3 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1496A8]/20 border border-[#2CC5D8]/40 text-[#7CE5F2] font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em]">
               <Camera className="w-3.5 h-3.5" />
-              <span>06 · Verified Site Execution Archive</span>
+              <span>06 · Site Execution Gallery ({allPhotos.length} Photos)</span>
             </div>
             <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
               Real Sites.{' '}
@@ -48,15 +103,10 @@ export const SiteGallery: React.FC = () => {
                 Unfiltered Proof.
               </span>
             </h2>
-            <p className="text-sm sm:text-base text-[#B7C6DB]">
-              Authentic field photography from Sairaj Enterprises project sites—multi-storey RCC
-              frames, industrial steel trusses, Mumbai &amp; Navi Mumbai society towers, and turnkey
-              residences.
-            </p>
           </div>
 
           <div className="w-full max-w-full flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-1">
-            {CATEGORIES.map((cat) => (
+            {availableCategories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => {
@@ -75,6 +125,7 @@ export const SiteGallery: React.FC = () => {
           </div>
         </div>
 
+        {/* Pure Image-Only Grid — Zero Text Overlays */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {photos.map((photo, idx) => (
             <div
@@ -84,30 +135,19 @@ export const SiteGallery: React.FC = () => {
             >
               <img
                 src={photo.src}
-                alt={photo.title}
+                alt="Sairaj Enterprises Site Photo"
                 loading="lazy"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#071A36] via-[#071A36]/25 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
-
-              <div className="absolute top-3 right-3 p-2 rounded-lg bg-[#071A36]/80 border border-white/15 text-white sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+              <div className="absolute top-3 right-3 p-2 rounded-lg bg-[#071A36]/75 border border-white/15 text-white opacity-0 group-hover:opacity-100 transition-opacity">
                 <Expand className="w-4 h-4 text-[#2CC5D8]" />
-              </div>
-
-              <div className="absolute bottom-0 left-0 right-0 p-4 space-y-1">
-                <span className="inline-block font-mono text-[10px] uppercase tracking-wider text-[#5CD9E8]">
-                  {photo.category}
-                </span>
-                <h3 className="font-display font-bold text-sm sm:text-base text-white">
-                  {photo.title}
-                </h3>
-                <p className="text-xs text-[#B7C6DB] line-clamp-1">{photo.caption}</p>
               </div>
             </div>
           ))}
         </div>
       </div>
 
+      {/* Pure Image Lightbox */}
       {currentPhoto && lightboxIdx !== null && (
         <div
           className="fixed inset-0 z-50 bg-[#040E1F]/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-4"
@@ -115,7 +155,7 @@ export const SiteGallery: React.FC = () => {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full rounded-2xl bg-[#0B2C59] border border-[#2CC5D8]/45 overflow-hidden shadow-2xl"
+            className="relative max-w-4xl w-full rounded-2xl bg-[#071A36] border border-[#2CC5D8]/45 overflow-hidden shadow-2xl"
           >
             <button
               onClick={() => setLightboxIdx(null)}
@@ -128,7 +168,7 @@ export const SiteGallery: React.FC = () => {
             <div className="relative bg-[#071A36] aspect-[4/3] sm:aspect-[16/10] flex items-center justify-center">
               <img
                 src={currentPhoto.src}
-                alt={currentPhoto.title}
+                alt="Sairaj Enterprises Site Photo"
                 className="max-h-full max-w-full object-contain"
               />
               <button
@@ -145,16 +185,6 @@ export const SiteGallery: React.FC = () => {
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
-            </div>
-
-            <div className="p-4 sm:p-6 border-t border-white/15">
-              <div className="font-mono text-[10px] uppercase tracking-widest text-[#2CC5D8]">
-                {currentPhoto.category} · Photo {lightboxIdx + 1} / {photos.length}
-              </div>
-              <h3 className="font-display text-base sm:text-lg font-bold text-white mt-0.5">
-                {currentPhoto.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-[#B7C6DB] mt-1">{currentPhoto.caption}</p>
             </div>
           </div>
         </div>
