@@ -216,7 +216,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onClick={onExploreWorks}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#1496A8] hover:bg-[#2CC5D8] hover:text-[#071A36] text-white font-bold text-xs sm:text-sm tracking-wide uppercase transition-all shadow-xl shadow-[#1496A8]/30 cursor-pointer"
               >
-                <span>Explore 20 Landmark Works</span>
+                <span>Explore Selected Works</span>
                 <ArrowDownRight className="w-4 h-4" />
               </button>
               <button

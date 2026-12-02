@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sairaj Enterprises — Print-Ready Visiting Card Sheet (Option 1)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        background: #e9eef4;
+        color: #0b2c59;
+      }
+
+      /* Screen Toolbar */
+      .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: #071a36;
+        color: #f4f7fb;
+        padding: 14px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        border-bottom: 2px solid #1496a8;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      }
+      .toolbar-left h1 {
+        font-family: "Syne", sans-serif;
+        font-size: 16px;
+        margin: 0;
+      }
+      .toolbar-left p {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: #7ce5f2;
+        margin: 2px 0 0;
+      }
+      .toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+      .url-input {
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(44, 197, 216, 0.45);
+        background: #0b2c59;
+        color: #fff;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        width: 260px;
+      }
+      .btn {
+        padding: 9px 16px;
+        border-radius: 8px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        border: none;
+        text-decoration: none;
+      }
+      .btn-primary {
+        background: #1496a8;
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: #2cc5d8;
+        color: #071a36;
+      }
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      /* A4 Sheet Container */
+      .sheets-wrap {
+        padding: 28px 16px 60px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+      }
+      .sheet-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: #0b2c59;
+        font-weight: 700;
+        margin-bottom: 8px;
+        text-align: center;
+      }
+      .a4-page {
+        width: 210mm;
+        height: 297mm;
+        background: #ffffff;
+        box-shadow: 0 18px 50px rgba(7, 26, 54, 0.18);
+        padding: 13.5mm 13.1mm;
+        display: grid;
+        grid-template-columns: repeat(2, 88.9mm);
+        grid-template-rows: repeat(5, 50.8mm);
+        column-gap: 6mm;
+        row-gap: 4mm;
+        position: relative;
+      }
+
+      /* Card Slot with Precision Crop Marks */
+      .card-slot {
+        width: 88.9mm;
+        height: 50.8mm;
+        position: relative;
+      }
+      .crop-mark {
+        position: absolute;
+        pointer-events: none;
+        z-index: 10;
+      }
+      /* Hairline crop ticks outside each card */
+      .card-slot::before,
+      .card-slot::after {
+        content: "";
+        position: absolute;
+        inset: -2mm;
+        border: 0.25pt dashed rgba(11, 44, 89, 0.28);
+        pointer-events: none;
+      }
+
+      .vcard {
+        width: 88.9mm;
+        height: 50.8mm;
+        position: relative;
+        overflow: hidden;
+      }
+      .bp-light {
+        background-color: #faf9f6;
+        background-size: 6mm 6mm;
+        background-image:
+          linear-gradient(to right, rgba(11, 44, 89, 0.045) 0.2mm, transparent 0.2mm),
+          linear-gradient(to bottom, rgba(11, 44, 89, 0.045) 0.2mm, transparent 0.2mm);
+      }
+      .bp-dark {
+        background-color: #071a36;
+        background-size: 6mm 6mm;
+        background-image:
+          linear-gradient(to right, rgba(44, 197, 216, 0.065) 0.2mm, transparent 0.2mm),
+          linear-gradient(to bottom, rgba(44, 197, 216, 0.065) 0.2mm, transparent 0.2mm);
+      }
+
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      @media print {
+        body {
+          background: #ffffff;
+        }
+        .no-print {
+          display: none !important;
+        }
+        .sheets-wrap {
+          padding: 0;
+          gap: 0;
+        }
+        .a4-page {
+          box-shadow: none;
+          page-break-after: always;
+          break-after: page;
+        }
+        .a4-page:last-child {
+          page-break-after: auto;
+          break-after: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar no-print">
+      <div class="toolbar-left">
+        <h1>Sairaj Enterprises — Option 1 Print Sheet (A4 · 10 Cards)</h1>
+        <p>Exact 3.5" × 2" (88.9mm × 50.8mm) · Recommended: 350 GSM Matte Lamination · Enable "Background Graphics"</p>
+      </div>
+      <div class="toolbar-actions">
+        <input
+          id="qrUrlInput"
+          class="url-input"
+          value="https://sairaj-enterprises.vercel.app"
+          title="QR Code Target URL"
+        />
+        <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+        <a href="/visiting-card-studio.html" class="btn btn-ghost">← Card Studio</a>
+      </div>
+    </div>
+
+    <div class="sheets-wrap">
+      <div>
+        <div class="sheet-label no-print">Page 1 of 2 · Front Sides (10 Cards)</div>
+        <div class="a4-page" id="frontSheet"></div>
+      </div>
+
+      <div>
+        <div class="sheet-label no-print">Page 2 of 2 · Back Sides (10 Cards · Duplex Aligned)</div>
+        <div class="a4-page" id="backSheet"></div>
+      </div>
+    </div>
+
+    <script>
+      const CARD = {
+        name: "Er. Rajendra B Borse",
+        title: "Founder & Managing Director",
+        phone: "+91 73856 34097",
+        email: "enterprisessairaj72@gmail.com",
+        slogan: "Engineering Trust. Delivering Permanence.",
+      };
+
+      function buildFrontHtml() {
+        return `
+          <div class="card-slot">
+            <div class="vcard bp-light" style="display:flex;">
+              <div style="flex:1;padding:5.5mm 4.5mm 5mm 6mm;display:flex;flex-direction:column;justify-content:space-between;">
+                <img src="/assets/logo/sairaj-logo-light.svg" style="height:11.5mm;width:auto;align-self:flex-start;" />
+                <div>
+                  <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:13.5pt;color:#0B2C59;letter-spacing:-0.01em;line-height:1.1;">${CARD.name}</div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:6.8pt;color:#1496A8;text-transform:uppercase;letter-spacing:0.13em;margin-top:1mm;font-weight:600;">${CARD.title}</div>
+                  <div style="margin-top:2.8mm;padding-top:2.4mm;border-top:0.25mm solid rgba(11,44,89,0.14);font-size:7.6pt;color:#1E3557;line-height:1.6;font-family:'JetBrains Mono',monospace;">
+                    <div><strong>M:</strong> ${CARD.phone}</div>
+                    <div><strong>E:</strong> ${CARD.email}</div>
+                  </div>
+                </div>
+              </div>
+              <div style="width:19mm;background:linear-gradient(180deg,#0B2C59 0%,#071A36 100%);border-left:1.1mm solid #1496A8;padding:4.2mm 2mm;display:flex;flex-direction:column;justify-content:space-between;align-items:center;color:#fff;">
+                <img src="/assets/logo/sairaj-icon-mark.svg" style="width:11.5mm;height:auto;" />
+                <div style="writing-mode:vertical-rl;transform:rotate(180deg);font-family:'JetBrains Mono',monospace;font-size:5.8pt;letter-spacing:0.2em;color:#5CD9E8;text-transform:uppercase;">
+                  25+ YRS LEGACY
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function buildBackHtml(qrUrl) {
+        const encoded = encodeURIComponent(qrUrl || "https://sairaj-enterprises.vercel.app");
+        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&color=0B2C59&bgcolor=FFFFFF&data=${encoded}`;
+        return `
+          <div class="card-slot">
+            <div class="vcard bp-dark" style="padding:5.2mm 6.2mm;display:flex;flex-direction:column;justify-content:space-between;color:#F4F7FB;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:3mm;">
+                <div>
+                  <img src="/assets/logo/sairaj-logo-dark.svg" style="height:10mm;width:auto;" />
+                  <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:9.5pt;color:#5CD9E8;margin-top:1.2mm;">
+                    Building a Legacy · Est. 25+ Years
+                  </div>
+                  <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:7.8pt;color:#FFFFFF;letter-spacing:0.02em;margin-top:2.4mm;">
+                    ${CARD.slogan}
+                  </div>
+                </div>
+                <div style="background:#FFFFFF;padding:1.4mm;border-radius:1.8mm;display:inline-flex;flex-direction:column;align-items:center;shrink:0;">
+                  <img src="${qrSrc}" alt="QR Code" style="width:14.5mm;height:14.5mm;display:block;" />
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:5pt;color:#0B2C59;margin-top:0.8mm;font-weight:700;letter-spacing:0.08em;">SCAN PROFILE</span>
+                </div>
+              </div>
+              <div style="border-top:0.25mm solid rgba(44,197,216,0.3);padding-top:2.2mm;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:6pt;color:#B7C6DB;letter-spacing:0.06em;">
+                <span>HEALTHCARE · EDUCATION · GOVT · ROADS · CHS</span>
+                <span style="color:#2CC5D8;font-weight:700;">MUMBAI · MH</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSheets() {
+        const url = document.getElementById("qrUrlInput").value.trim();
+        document.getElementById("frontSheet").innerHTML = Array(10).fill(buildFrontHtml()).join("");
+        document.getElementById("backSheet").innerHTML = Array(10).fill(buildBackHtml(url)).join("");
+      }
+
+      document.getElementById("qrUrlInput").addEventListener("input", renderSheets);
+      renderSheets();
+    </script>
+  </body>
+</html>

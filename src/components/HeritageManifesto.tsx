@@ -38,14 +38,14 @@ const PILLARS = [
       'We listen closely to housing society committees, institutional engineers, and government consultants to craft solutions tailored to each site’s constraints.',
     standards: [
       'Clear milestone scheduling & transparent BOQ accountability',
-      'Direct founder-led site oversight by Rajendra B. Borse',
+      'Direct founder-led site oversight by Er. Rajendra B Borse',
       'Dedicated post-completion responsiveness and handover documentation',
     ],
   },
   {
     id: 'legacy',
     index: '04',
-    title: 'Two Decades of Proven Delivery',
+    title: '25+ Years of Proven Delivery',
     icon: Award,
     summary:
       'Quality is not merely meeting specifications—it is exceeding client expectations so every delivered structure stands as a multi-decade referral.',
@@ -83,7 +83,7 @@ export const HeritageManifesto: React.FC = () => {
 
             <p className="text-sm sm:text-lg text-[#1E3557] leading-relaxed">
               Sairaj Enterprises is a premier construction and civil engineering enterprise founded
-              by <strong>{COMPANY_INFO.founder}</strong>. Over two decades, we have earned an
+              by <strong>{COMPANY_INFO.founder}</strong>. Over {COMPANY_INFO.experienceYears} years, we have earned an
               enduring reputation across{' '}
               <strong>
                 Healthcare, Education, Government, Industrial, Infrastructure, and Cooperative

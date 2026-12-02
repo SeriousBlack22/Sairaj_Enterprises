@@ -6,6 +6,7 @@ export const FootprintMap: React.FC = () => {
   const [mapTab, setMapTab] = useState<'mmr' | 'maharashtra'>('mmr');
   const [selectedClientId, setSelectedClientId] = useState<string>(SATISFIED_CLIENTS[0].id);
   const [regionFilter, setRegionFilter] = useState<'All' | 'Mumbai' | 'Navi Mumbai'>('All');
+  const [mobileListMode, setMobileListMode] = useState<'swipe' | 'list'>('list');
 
   const filteredClients = SATISFIED_CLIENTS.filter(
     (c) => regionFilter === 'All' || c.region === regionFilter
@@ -23,17 +24,17 @@ export const FootprintMap: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-10">
           <div className="space-y-3 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1496A8]/20 border border-[#2CC5D8]/40 text-[#7CE5F2] font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em]">
-              <span>04 · Interactive Client &amp; Geo Footprint</span>
+              <span>04 · Our Satisfied Customers</span>
             </div>
             <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-              Trusted Across{' '}
+              Our Satisfied Customers Across{' '}
               <span className="font-serif italic font-semibold text-[#2CC5D8]">
                 Mumbai, Navi Mumbai &amp; Maharashtra.
               </span>
             </h2>
             <p className="text-sm sm:text-base text-[#B7C6DB]">
-              Tap any pin or swipe the client roster to inspect all 12 documented Mumbai &amp; Navi
-              Mumbai institutions and housing societies, plus our regional corridor.
+              Explore our satisfied institutional, banking, and cooperative housing society clients
+              across Mumbai &amp; Navi Mumbai—plus our regional execution corridor.
             </p>
           </div>
 
@@ -191,19 +192,49 @@ export const FootprintMap: React.FC = () => {
               </div>
             </div>
 
-            {/* Horizontal Swipe Snap Carousel on Mobile / Vertical Scroll Grid on Desktop */}
+            {/* Satisfied Customers Directory: Clean List or Swipe on Mobile / Vertical Grid on Desktop */}
             <div className="min-w-0 lg:col-span-6 overflow-hidden">
-              <div className="flex items-center justify-between lg:hidden mb-2 text-[11px] font-mono text-[#7CE5F2]">
-                <span>Swipe Client Directory ({filteredClients.length}) →</span>
+              <div className="flex items-center justify-between lg:hidden mb-2.5">
+                <span className="text-[11px] font-mono text-[#7CE5F2]">
+                  Satisfied Customers ({filteredClients.length})
+                </span>
+                <div className="inline-flex rounded-lg bg-[#0B2C59] border border-white/15 p-0.5 text-[10px] font-mono">
+                  <button
+                    onClick={() => setMobileListMode('list')}
+                    className={`px-2.5 py-1 rounded-md cursor-pointer ${
+                      mobileListMode === 'list' ? 'bg-[#1496A8] text-white font-bold' : 'text-[#B7C6DB]'
+                    }`}
+                  >
+                    Full List
+                  </button>
+                  <button
+                    onClick={() => setMobileListMode('swipe')}
+                    className={`px-2.5 py-1 rounded-md cursor-pointer ${
+                      mobileListMode === 'swipe' ? 'bg-[#1496A8] text-white font-bold' : 'text-[#B7C6DB]'
+                    }`}
+                  >
+                    Swipe
+                  </button>
+                </div>
               </div>
-              <div className="w-full max-w-full flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3 pb-2 lg:pb-0 lg:grid lg:grid-cols-2 lg:max-h-[560px] lg:overflow-y-auto lg:pr-1">
+              <div
+                className={
+                  mobileListMode === 'swipe'
+                    ? 'w-full max-w-full flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3 pb-2 lg:pb-0 lg:grid lg:grid-cols-2 lg:max-h-[560px] lg:overflow-y-auto lg:pr-1'
+                    : 'grid grid-cols-1 sm:grid-cols-2 gap-3 lg:max-h-[560px] lg:overflow-y-auto lg:pr-1'
+                }
+              >
                 {filteredClients.map((client) => {
                   const active = client.id === selectedClient.id;
                   return (
                     <button
                       key={client.id}
                       onClick={() => setSelectedClientId(client.id)}
-                      className={`snap-start shrink-0 w-[82%] sm:w-[270px] lg:w-auto text-left p-4 rounded-xl border transition-all flex flex-col justify-between cursor-pointer ${
+                      className={`${
+                        mobileListMode === 'swipe'
+                          ? 'snap-start shrink-0 w-[82%] sm:w-[270px] lg:w-auto'
+                          : 'w-full'
+                      } text-left p-4 rounded-xl border transition-all flex flex-col justify-between cursor-pointer ${
                         active
                           ? 'bg-[#103870] border-[#2CC5D8] shadow-lg shadow-[#2CC5D8]/10'
                           : 'bg-[#0B2C59]/75 border-white/12 hover:border-[#2CC5D8]/50'

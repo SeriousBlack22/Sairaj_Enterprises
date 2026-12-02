@@ -21,11 +21,11 @@ interface NavbarProps {
 export const NAV_VIEWS: Array<{ id: ActiveView; label: string; shortLabel: string }> = [
   { id: 'overview', label: 'Overview', shortLabel: 'Overview' },
   { id: 'heritage', label: 'Heritage', shortLabel: 'Heritage' },
-  { id: 'works', label: 'Works Ledger', shortLabel: 'Works (20)' },
+  { id: 'works', label: 'Selected Works', shortLabel: 'Works' },
   { id: 'transformations', label: 'Transformations', shortLabel: 'Before/After' },
-  { id: 'footprint', label: 'Footprint', shortLabel: 'Clients & Map' },
+  { id: 'footprint', label: 'Satisfied Customers', shortLabel: 'Customers' },
   { id: 'estimator', label: 'Estimator', shortLabel: 'Estimator' },
-  { id: 'gallery', label: 'Gallery', shortLabel: 'Gallery' },
+  { id: 'gallery', label: 'Site Gallery', shortLabel: 'Gallery' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({

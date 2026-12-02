@@ -77,17 +77,17 @@ export function App() {
   }> = [
       {
         view: 'works',
-        title: '20 Landmark Works',
-        subtitle: 'Hospitals, Universities, MHADA, Roads & Sheds',
+        title: 'Selected Works',
+        subtitle: 'Hospitals, Universities, MHADA, Roads, Sheds & many more',
         icon: Building2,
-        badge: '01–20 Ledger',
+        badge: 'Highlights',
       },
       {
         view: 'footprint',
-        title: '12 Clients & Geo Map',
-        subtitle: 'TIFR, MSC Bank, BTRA & 9 Mumbai/MMR Societies',
+        title: 'Our Satisfied Customers',
+        subtitle: 'TIFR, MSC Bank, BTRA & 9 Mumbai/MMR Housing Societies',
         icon: MapPin,
-        badge: 'Interactive Map',
+        badge: '12+ Clients',
       },
       {
         view: 'transformations',

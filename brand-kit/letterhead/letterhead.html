@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sairaj Enterprises — Official A4 Letterhead (Style B)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        background: #e9eef4;
+        color: #0b2c59;
+      }
+
+      /* Top Studio Toolbar */
+      .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: #071a36;
+        color: #f4f7fb;
+        padding: 14px 24px;
+        border-bottom: 2px solid #1496a8;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      }
+      .toolbar-row {
+        max-width: 1220px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .toolbar h1 {
+        font-family: "Syne", sans-serif;
+        font-size: 16px;
+        margin: 0;
+      }
+      .toolbar p {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        color: #7ce5f2;
+        margin: 2px 0 0;
+      }
+      .btn-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn {
+        padding: 8px 13px;
+        border-radius: 8px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        text-decoration: none;
+      }
+      .btn.active {
+        background: #1496a8;
+        border-color: #2cc5d8;
+      }
+      .btn-print {
+        background: #2cc5d8;
+        color: #071a36;
+        border-color: #2cc5d8;
+      }
+
+      /* Optional Header Info Bar */
+      .meta-panel {
+        max-width: 210mm;
+        margin: 20px auto 0;
+        background: #fff;
+        border: 1px solid rgba(11, 44, 89, 0.14);
+        border-radius: 14px;
+        padding: 14px 18px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 10px;
+      }
+      .meta-panel label {
+        display: block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #5a6e8c;
+        margin-bottom: 4px;
+      }
+      .meta-panel input {
+        width: 100%;
+        padding: 7px 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(11, 44, 89, 0.18);
+        font-size: 12px;
+        font-family: inherit;
+        color: #0b2c59;
+      }
+
+      /* A4 Page Canvas */
+      .page-wrap {
+        padding: 22px 16px 64px;
+        display: flex;
+        justify-content: center;
+      }
+      .a4-sheet {
+        width: 210mm;
+        min-height: 297mm;
+        height: 297mm;
+        background: #ffffff;
+        box-shadow: 0 20px 55px rgba(7, 26, 54, 0.18);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+      }
+
+      /* Subtle Centered Watermark */
+      .watermark {
+        position: absolute;
+        top: 52%;
+        left: 52%;
+        transform: translate(-50%, -50%);
+        width: 118mm;
+        opacity: 0.09;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* Style A: Classic Top-Band Header */
+      .lh-top-bar {
+        height: 4.5mm;
+        background: linear-gradient(90deg, #0b2c59 0%, #0b2c59 68%, #1496a8 68%, #1496a8 100%);
+      }
+      .lh-header {
+        position: relative;
+        z-index: 2;
+        padding: 10mm 16mm 6mm;
+        border-bottom: 0.45mm solid rgba(11, 44, 89, 0.18);
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 10mm;
+      }
+      .lh-contact {
+        text-align: right;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 8pt;
+        line-height: 1.6;
+        color: #1e3557;
+      }
+      .lh-contact .principal {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 10.5pt;
+        color: #0b2c59;
+      }
+
+      /* Style B: Left Margin Spine */
+      .left-spine {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 6.5mm;
+        background: linear-gradient(180deg, #0b2c59 0%, #0b2c59 74%, #1496a8 74%, #1496a8 100%);
+        z-index: 3;
+      }
+      .style-b .lh-header {
+        padding-left: 18mm;
+      }
+      .style-b .lh-body {
+        padding-left: 18mm;
+      }
+      .style-b .lh-footer {
+        padding-left: 18mm;
+      }
+
+      /* Body Area */
+      .lh-body {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        padding: 8mm 16mm;
+        display: flex;
+        flex-direction: column;
+      }
+      .ref-row {
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 8.5pt;
+        color: #4a5e7a;
+        margin-bottom: 8mm;
+      }
+      .editable-doc {
+        font-size: 10.2pt;
+        line-height: 1.65;
+        color: #111827;
+        outline: none;
+        flex: 1;
+      }
+
+      /* Footer */
+      .lh-footer {
+        position: relative;
+        z-index: 2;
+        padding: 5.5mm 16mm 7.5mm;
+        border-top: 0.5mm solid #0b2c59;
+        background: #faf9f6;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6mm;
+      }
+      .footer-brand {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 9.5pt;
+        letter-spacing: 0.12em;
+        color: #0b2c59;
+        text-transform: uppercase;
+      }
+      .footer-services {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 7.4pt;
+        font-weight: 700;
+        color: #1496a8;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-top: 1mm;
+        line-height: 1.45;
+      }
+      .footer-url {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 7pt;
+        color: #4a5e7a;
+        margin-top: 1.2mm;
+      }
+
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      @media print {
+        body {
+          background: #ffffff;
+        }
+        .no-print {
+          display: none !important;
+        }
+        .page-wrap {
+          padding: 0;
+        }
+        .a4-sheet {
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar no-print">
+      <div class="toolbar-row">
+        <div>
+          <h1>Sairaj Enterprises — Official A4 Letterhead (Style B)</h1>
+          <p>Download Word (.docx) for Word/Google Docs · 300-DPI PNG for Excel/Canva · Or Print/Save PDF</p>
+        </div>
+        <div class="btn-group">
+          <a href="/assets/letterhead/Sairaj_Letterhead_StyleB.docx" download class="btn btn-print">Download .DOCX (Word/Docs)</a>
+          <a href="/assets/letterhead/Sairaj_Letterhead_StyleB_300DPI.png" download class="btn">Download 300-DPI PNG (Excel)</a>
+          <button class="btn active" id="btnTyped" onclick="setMode('typed')">Typed Letter</button>
+          <button class="btn" id="btnBlank" onclick="setMode('blank')">Blank Pre-Print</button>
+          <button class="btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="meta-panel no-print">
+      <div>
+        <label>Office Address (Optional)</label>
+        <input id="inAddr" placeholder="Optional office address" value="" />
+      </div>
+      <div>
+        <label>Website / QR URL</label>
+        <input id="inUrl" value="https://sairaj-enterprises.vercel.app" />
+      </div>
+      <div>
+        <label>GSTIN</label>
+        <input id="inReg" value="27AENPB9803P2ZW" />
+      </div>
+    </div>
+
+    <div class="page-wrap">
+      <div class="a4-sheet style-b" id="sheet">
+        <div class="left-spine" id="leftSpine"></div>
+
+        <img src="/assets/logo/sairaj-logo-light.svg" alt="" class="watermark" />
+
+        <header class="lh-header">
+          <div>
+            <img src="/assets/logo/sairaj-logo-light.svg" alt="Sairaj Enterprises" style="height:17mm;width:auto;display:block;" />
+            <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:10pt;color:#1496A8;margin-top:1.5mm;font-weight:600;">
+              Building a Legacy · 25+ Years of Engineering Excellence
+            </div>
+          </div>
+
+          <div class="lh-contact">
+            <div class="principal">Er. Rajendra B Borse</div>
+            <div>+91 73856 34097</div>
+            <div>enterprisessairaj72@gmail.com</div>
+            <div id="outAddr" style="color:#4A5E7A;"></div>
+            <div id="outReg" style="color:#0B2C59;font-weight:700;">GSTIN: 27AENPB9803P2ZW</div>
+          </div>
+        </header>
+
+        <main class="lh-body">
+          <div class="ref-row">
+            <span>Ref. No.: <span contenteditable="true" style="color:#0B2C59;font-weight:600;">SE / 2026-27 / ___</span></span>
+            <span>Date: <span contenteditable="true" style="color:#0B2C59;font-weight:600;">02 / 12 / 2026</span></span>
+          </div>
+
+          <div class="editable-doc" id="docBody" contenteditable="true">
+            <p style="margin:0 0 4mm;">
+              <strong>To,</strong><br />
+              The Managing Committee / Procurement Officer,<br />
+              [Organization / Society Name],<br />
+              [City / Location]
+            </p>
+
+            <p style="margin:0 0 5mm;">
+              <strong>Subject:</strong> Proposal &amp; Credentials for Civil Construction / Consultancy Works
+            </p>
+
+            <p style="margin:0 0 4mm;">Respected Sir / Madam,</p>
+
+            <p style="margin:0 0 4mm;">
+              With over <strong>25+ years of field excellence</strong>, <strong>Sairaj Enterprises</strong> has
+              successfully delivered landmark projects across Civil Planning, Estimation, Valuation, PMC,
+              Vastu Consultancy, and Turnkey Civil Construction—trusted by TIFR, Maharashtra State Co-Op. Bank,
+              MHADA, Forest Department (Van-Bhavan), Civil Hospitals, and leading Mumbai &amp; Navi Mumbai
+              housing societies.
+            </p>
+
+            <p style="margin:0 0 4mm;">
+              We are pleased to submit our technical credentials and look forward to scheduling a site inspection
+              at your earliest convenience to provide a detailed Bill of Quantities (BOQ) and execution timeline.
+            </p>
+
+            <p style="margin:10mm 0 0;">
+              Thanking you,<br />
+              <strong>For Sairaj Enterprises</strong>
+            </p>
+
+            <div style="margin-top:14mm;">
+              <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:10.5pt;color:#0B2C59;">
+                Er. Rajendra B Borse
+              </div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:8pt;color:#1496A8;">
+                Founder &amp; Authorized Signatory
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <footer class="lh-footer">
+          <div style="flex:1;">
+            <div class="footer-brand">SAIRAJ ENTERPRISES</div>
+            <div class="footer-services">
+              CIVIL PLANNING, ESTIMATION, VALUATION, PMC, VASTU EXPERT AND ALL TYPE OF CIVIL CONSTRUCTIONS
+            </div>
+            <div id="outUrl" class="footer-url">
+              https://sairaj-enterprises.vercel.app · Engineering Trust. Delivering Permanence.
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:2.5mm;background:#fff;padding:1.5mm;border:0.25mm solid rgba(11,44,89,0.16);border-radius:1.8mm;flex-shrink:0;">
+            <img
+              id="qrImg"
+              src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=0B2C59&bgcolor=FFFFFF&data=https%3A%2F%2Fsairaj-enterprises.vercel.app"
+              alt="QR"
+              style="width:13mm;height:13mm;display:block;"
+            />
+            <div style="font-family:'JetBrains Mono',monospace;font-size:5.5pt;color:#0B2C59;line-height:1.35;font-weight:700;">
+              SCAN<br />DIGITAL<br />PROFILE
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      function setMode(mode) {
+        const body = document.getElementById("docBody");
+        const refRow = document.querySelector(".ref-row");
+        document.getElementById("btnTyped").classList.toggle("active", mode === "typed");
+        document.getElementById("btnBlank").classList.toggle("active", mode === "blank");
+        body.style.visibility = mode === "blank" ? "hidden" : "visible";
+        refRow.style.visibility = mode === "blank" ? "hidden" : "visible";
+      }
+
+      document.getElementById("inAddr").addEventListener("input", (e) => {
+        document.getElementById("outAddr").textContent = e.target.value;
+      });
+      document.getElementById("inReg").addEventListener("input", (e) => {
+        const v = e.target.value.trim();
+        document.getElementById("outReg").textContent = v ? `GSTIN: ${v}` : "";
+      });
+      document.getElementById("inUrl").addEventListener("input", (e) => {
+        const url = e.target.value.trim() || "https://sairaj-enterprises.vercel.app";
+        document.getElementById("outUrl").textContent = `${url} · Engineering Trust. Delivering Permanence.`;
+        document.getElementById("qrImg").src =
+          `https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=0B2C59&bgcolor=FFFFFF&data=${encodeURIComponent(url)}`;
+      });
+    </script>
+  </body>
+</html>

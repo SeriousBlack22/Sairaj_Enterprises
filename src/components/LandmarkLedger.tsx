@@ -9,6 +9,12 @@ import {
   Building,
   Ruler,
   Sparkles,
+  HeartPulse,
+  GraduationCap,
+  Landmark,
+  Route,
+  Factory,
+  Home,
 } from 'lucide-react';
 import { LANDMARK_WORKS, ProjectWork, Sector } from '../data/sairajData';
 
@@ -27,6 +33,15 @@ const SECTORS: Array<Sector | 'All'> = [
   'Industrial & Banking',
   'Residential',
 ];
+
+const SECTOR_ICON: Record<Sector, typeof Building> = {
+  Healthcare: HeartPulse,
+  Education: GraduationCap,
+  Government: Landmark,
+  Infrastructure: Route,
+  'Industrial & Banking': Factory,
+  Residential: Home,
+};
 
 export const LandmarkLedger: React.FC<LandmarkLedgerProps> = ({
   selectedSector,
@@ -59,21 +74,21 @@ export const LandmarkLedger: React.FC<LandmarkLedgerProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-7 sm:mb-10">
           <div className="space-y-3 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1496A8]/20 border border-[#2CC5D8]/40 text-[#7CE5F2] font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em]">
-              <span>02 · Documented Project Ledger (01–20)</span>
+              <span>02 · Selected Works Portfolio</span>
             </div>
             <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-              Twenty Landmark Works.{' '}
+              Selected Landmark Works.{' '}
               <span className="font-serif italic font-semibold text-[#2CC5D8]">
-                Verified Scale.
+                Proven Across 25+ Years.
               </span>
             </h2>
             <p className="text-sm sm:text-base text-[#B7C6DB]">
-              Filter by sector or inspect our complete tender schedule across hospitals, central
-              universities, state departments, bridges, industrial sheds, and residential complexes.
+              A representative selection of major institutional, healthcare, road infrastructure,
+              industrial, and residential projects—and many more delivered across Maharashtra.
             </p>
           </div>
 
-          {/* Search + View Toggle — Full Width Friendly on Mobile */}
+          {/* Search + View Toggle */}
           <div className="flex items-center gap-2.5 w-full lg:w-auto">
             <div className="relative flex-1 sm:flex-initial">
               <Search className="w-4 h-4 text-[#93A6C0] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -113,7 +128,7 @@ export const LandmarkLedger: React.FC<LandmarkLedgerProps> = ({
           </div>
         </div>
 
-        {/* Horizontal Swipeable Sector Filter Pills on Mobile */}
+        {/* Sector Filter Pills */}
         <div className="w-full max-w-full flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 mb-7 pb-1">
           {SECTORS.map((sec) => {
             const count =
@@ -160,57 +175,62 @@ export const LandmarkLedger: React.FC<LandmarkLedgerProps> = ({
           </div>
         )}
 
-        {/* Architectural Grid View */}
+        {/* Clean Architectural Blueprint Cards (Zero Mismatched Photos) */}
         {filtered.length > 0 && viewMode === 'grid' && (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-            {filtered.map((work) => (
-              <article
-                key={work.id}
-                onClick={() => setActiveProject(work)}
-                className="group rounded-2xl bg-[#0B2C59]/85 border border-white/12 hover:border-[#2CC5D8]/70 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xl cursor-pointer"
-              >
-                <div>
-                  <div className="relative h-40 sm:h-44 overflow-hidden bg-[#0F274B]">
-                    <img
-                      src={work.image}
-                      alt={work.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B2C59] via-[#0B2C59]/25 to-transparent" />
-                    <div className="absolute top-3 left-3 flex items-center gap-2">
-                      <span className="px-2.5 py-1 rounded-md bg-[#071A36]/90 backdrop-blur-md border border-[#2CC5D8]/45 font-mono text-[11px] font-bold text-[#7CE5F2]">
-                        {work.code}
-                      </span>
-                      <span className="px-2.5 py-1 rounded-md bg-[#071A36]/80 backdrop-blur-md text-[10px] font-medium text-[#F4F7FB]">
-                        {work.sector}
+            {filtered.map((work) => {
+              const Icon = SECTOR_ICON[work.sector];
+              return (
+                <article
+                  key={work.id}
+                  onClick={() => setActiveProject(work)}
+                  className="group rounded-2xl bg-[#0B2C59]/85 border border-white/12 hover:border-[#2CC5D8]/70 p-5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xl cursor-pointer relative overflow-hidden"
+                >
+                  {/* Top Architectural Accent Line */}
+                  <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#1496A8] via-[#2CC5D8] to-transparent opacity-60 group-hover:opacity-100 transition-opacity" />
+
+                  <div className="space-y-3.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="inline-flex items-center gap-2">
+                        <span className="p-2 rounded-lg bg-[#071A36] border border-[#2CC5D8]/30 text-[#2CC5D8]">
+                          <Icon className="w-4 h-4" />
+                        </span>
+                        <div>
+                          <div className="font-mono text-[10px] font-bold text-[#7CE5F2]">
+                            {work.code}
+                          </div>
+                          <div className="text-[11px] font-medium text-[#B7C6DB]">
+                            {work.sector}
+                          </div>
+                        </div>
+                      </div>
+
+                      <span className="px-2.5 py-1 rounded-md bg-[#1496A8] text-white font-mono text-[11px] font-bold shadow shrink-0">
+                        {work.scale}
                       </span>
                     </div>
-                    <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-[#1496A8] text-white font-mono text-[11px] font-bold shadow">
-                      {work.scale}
+
+                    <div className="space-y-1.5 pt-1">
+                      <h3 className="font-display font-bold text-base sm:text-lg text-white leading-snug group-hover:text-[#7CE5F2] transition-colors">
+                        {work.title}
+                      </h3>
+                      <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#93A6C0]">
+                        <MapPin className="w-3.5 h-3.5 text-[#2CC5D8] shrink-0" />
+                        <span>{work.location}</span>
+                      </div>
+                      <p className="text-xs text-[#B7C6DB] leading-relaxed pt-1">
+                        {work.scopeNote}
+                      </p>
                     </div>
                   </div>
 
-                  <div className="p-4 sm:p-5 space-y-2">
-                    <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#93A6C0]">
-                      <MapPin className="w-3.5 h-3.5 text-[#2CC5D8] shrink-0" />
-                      <span>{work.location}</span>
-                    </div>
-                    <h3 className="font-display font-bold text-base sm:text-lg text-white leading-snug group-hover:text-[#7CE5F2] transition-colors">
-                      {work.title}
-                    </h3>
-                    <p className="text-xs text-[#B7C6DB] leading-relaxed line-clamp-2">
-                      {work.scopeNote}
-                    </p>
+                  <div className="mt-5 pt-3.5 border-t border-white/10 flex items-center justify-between text-xs font-mono text-[#2CC5D8]">
+                    <span>Inspect Technical Brief</span>
+                    <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </div>
-                </div>
-
-                <div className="px-4 sm:px-5 py-3 border-t border-white/10 flex items-center justify-between text-xs font-mono text-[#2CC5D8]">
-                  <span>Inspect Technical Brief</span>
-                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         )}
 
@@ -265,7 +285,7 @@ export const LandmarkLedger: React.FC<LandmarkLedgerProps> = ({
         )}
       </div>
 
-      {/* Bottom Sheet on Mobile / Centered Modal on Desktop */}
+      {/* Blueprint Technical Brief Modal (No Mismatched Photo) */}
       {activeProject && (
         <div
           className="fixed inset-0 z-50 bg-[#040E1F]/80 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4"
@@ -275,28 +295,22 @@ export const LandmarkLedger: React.FC<LandmarkLedgerProps> = ({
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-2xl rounded-t-3xl sm:rounded-2xl bg-[#0B2C59] border border-[#2CC5D8]/45 overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto"
           >
-            <div className="relative h-48 sm:h-60 bg-[#071A36]">
-              <img
-                src={activeProject.image}
-                alt={activeProject.title}
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B2C59] via-[#0B2C59]/30 to-transparent" />
-              <button
-                onClick={() => setActiveProject(null)}
-                aria-label="Close specification modal"
-                className="absolute top-4 right-4 p-2.5 rounded-full bg-[#071A36]/90 text-white hover:text-[#2CC5D8] border border-white/15 cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-              <div className="absolute bottom-4 left-5 right-5 sm:left-6 sm:right-6">
+            <div className="bg-[#071A36] p-5 sm:p-6 border-b border-white/12 flex items-start justify-between gap-4">
+              <div>
                 <span className="font-mono text-[11px] font-bold text-[#5CD9E8]">
                   {activeProject.code} · {activeProject.sector.toUpperCase()}
                 </span>
-                <h3 className="font-display text-lg sm:text-2xl font-bold text-white mt-0.5">
+                <h3 className="font-display text-lg sm:text-2xl font-bold text-white mt-1">
                   {activeProject.title}
                 </h3>
               </div>
+              <button
+                onClick={() => setActiveProject(null)}
+                aria-label="Close specification modal"
+                className="p-2.5 rounded-full bg-white/8 text-white hover:text-[#2CC5D8] border border-white/15 cursor-pointer shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
             <div className="p-5 sm:p-6 space-y-5">

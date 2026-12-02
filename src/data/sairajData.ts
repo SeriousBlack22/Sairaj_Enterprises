@@ -16,7 +16,6 @@ export interface ProjectWork {
   unit?: string;
   location: string;
   scopeNote: string;
-  image: string;
 }
 
 export interface ClientRecord {
@@ -72,7 +71,6 @@ export const LANDMARK_WORKS: ProjectWork[] = [
     unit: 'sq. ft',
     location: 'Medical Campus',
     scopeNote: 'Twin multi-storey institutional hostel blocks executed with full RCC framing, residential quarters, utilities, and campus finishes.',
-    image: '/assets/projects/institutional-rcc.jpg',
   },
   {
     id: 2,
@@ -84,7 +82,6 @@ export const LANDMARK_WORKS: ProjectWork[] = [
     unit: 'sq. ft',
     location: 'Maharashtra Housing Board',
     scopeNote: 'Large-scale public housing construction meeting strict Maharashtra Housing and Area Development Authority structural standards.',
-    image: '/assets/projects/highrise-elevation.jpg',
   },
   {
     id: 3,
@@ -96,7 +93,6 @@ export const LANDMARK_WORKS: ProjectWork[] = [
     unit: 'sq. ft',
     location: 'State Forest Dept.',
     scopeNote: 'Landmark civic administrative headquarters engineered for institutional durability, civic reception halls, and departmental offices.',
-    image: '/assets/projects/institutional-campus.jpg',
   },
   {
     id: 4,
@@ -108,7 +104,6 @@ export const LANDMARK_WORKS: ProjectWork[] = [
     unit: 'sq. ft',
     location: 'Urban Residential Zone',
     scopeNote: 'Multi-family residential apartment block featuring precision brickwork, weatherproof plastering, and turnkey elevation finishing.',
-    image: '/assets/projects/chs-tower-1.jpg',
   },
   {
     id: 5,
@@ -120,7 +115,6 @@ export const LANDMARK_WORKS: ProjectWork[] = [
     unit: 'sq. ft',
     location: 'Regional Healthcare Grid',
     scopeNote: 'Public rural hospital complex designed for sterile clinical workflows, patient wards, OPD blocks, and emergency access.',
-    image: '/assets/projects/scaffolding-commercial.jpg',
   },
   {
     id: 6,
@@ -132,7 +126,6 @@ export const LANDMARK_WORKS: ProjectWork[] = [
     unit: 'sq. ft',
     location: 'Banking Headquarters',
     scopeNote: 'Reinforced banking headquarters engineered with high-security vault zones, customer halls, and modern commercial facade.',
-    image: '/assets/projects/commercial-complex.jpg',
   },
   {
     id: 7,
@@ -144,7 +137,6 @@ export const LANDMARK_WORKS: ProjectWork[] = [
     unit: 'sq. ft',
     location: 'District Civil Hospital',
     scopeNote: 'Major structural wing expansion delivered under active hospital campus conditions with zero disruption to critical care operations.',
-    image: '/assets/projects/institutional-rcc.jpg',
   },
   {
     id: 8,
@@ -156,7 +148,6 @@ export const LANDMARK_WORKS: ProjectWork[] = [
     unit: 'km',
     location: 'Regional Corridor',
     scopeNote: 'Heavy-duty bituminous road carriageway engineered for multi-axle loads, camber drainage, and long-term surface integrity.',
-    image: '/assets/projects/industrial-shed-sunset.jpg',
   },
   {
     id: 9,
@@ -166,7 +157,6 @@ export const LANDMARK_WORKS: ProjectWork[] = [
     scale: 'Civil Infra',
     location: 'Public Works Corridor',
     scopeNote: 'Water Bound Macadam (WBM) sub-base stabilization and multi-layer bituminous surfacing for all-weather rural & semi-urban connectivity.',
-    image: '/assets/projects/industrial-shed-sunset.jpg',
   },
   {
     id: 10,
@@ -178,7 +168,6 @@ export const LANDMARK_WORKS: ProjectWork[] = [
     unit: 'km',
     location: 'Wardha, Maharashtra',
     scopeNote: '22-kilometre rigid pavement concrete road network spanning the entire central university campus with kerbside storm drainage.',
-    image: '/assets/projects/institutional-campus.jpg',
   },
   {
     id: 11,
@@ -188,7 +177,6 @@ export const LANDMARK_WORKS: ProjectWork[] = [
     scale: 'Institutional',
     location: 'Wardha, Maharashtra',
     scopeNote: 'Central university governance & administrative complex executed with high-grade RCC framing and academic civic architecture.',
-    image: '/assets/projects/institutional-rcc.jpg',
   },
   {
     id: 12,
@@ -198,7 +186,6 @@ export const LANDMARK_WORKS: ProjectWork[] = [
     scale: 'Dual Hostels',
     location: 'Wardha, Maharashtra',
     scopeNote: 'Dedicated residential student hostel complexes engineered for high-occupancy campus life, ventilation, and structural longevity.',
-    image: '/assets/projects/chs-courtyard.jpg',
   },
   {
     id: 13,
@@ -208,7 +195,6 @@ export const LANDMARK_WORKS: ProjectWork[] = [
     scale: 'Civic Rehab',
     location: 'Nagan-Dam Zone',
     scopeNote: 'Community rehabilitation school campus constructed to restore educational infrastructure for project-affected families.',
-    image: '/assets/projects/scaffolding-commercial.jpg',
   },
   {
     id: 14,
@@ -218,7 +204,6 @@ export const LANDMARK_WORKS: ProjectWork[] = [
     scale: 'Heavy Civil',
     location: 'Nagan-Dam Zone',
     scopeNote: 'Structural steel mechanical workshop and equipment bay supporting dam maintenance and heavy machinery operations.',
-    image: '/assets/projects/industrial-steel-truss.jpg',
   },
   {
     id: 15,
@@ -228,7 +213,6 @@ export const LANDMARK_WORKS: ProjectWork[] = [
     scale: 'River Crossing',
     location: 'Hydraulic Works',
     scopeNote: 'Submersible RCC low-level causeway bridge designed to withstand monsoon hydraulic forces and maintain vital transport links.',
-    image: '/assets/projects/industrial-shed-sunset.jpg',
   },
   {
     id: 16,
@@ -238,7 +222,6 @@ export const LANDMARK_WORKS: ProjectWork[] = [
     scale: 'Industrial PEB',
     location: 'Industrial Estate',
     scopeNote: 'Wide-span structural steel truss industrial shed and ancillary processing building engineered for high-volume manufacturing.',
-    image: '/assets/projects/industrial-steel-truss.jpg',
   },
   {
     id: 17,
@@ -250,7 +233,6 @@ export const LANDMARK_WORKS: ProjectWork[] = [
     unit: 'sq. ft',
     location: 'Ozar, Nashik',
     scopeNote: 'Turnkey 27,000 sq. ft residential apartment complex featuring contemporary elevations, seismic-compliant RCC frame, and modern finishes.',
-    image: '/assets/projects/residential-rcc.jpg',
   },
   {
     id: 18,
@@ -260,7 +242,6 @@ export const LANDMARK_WORKS: ProjectWork[] = [
     scale: 'Water Infra',
     location: 'Igatpuri, Nashik',
     scopeNote: 'Precision waterproofed RCC rainwater harvesting and multi-stage filtration reservoir serving the global meditation campus.',
-    image: '/assets/projects/before-duplex-2.jpg',
   },
   {
     id: 19,
@@ -272,7 +253,6 @@ export const LANDMARK_WORKS: ProjectWork[] = [
     unit: 'm',
     location: 'Igatpuri, Nashik',
     scopeNote: '900-metre engineered stone and RCC hill-slope retaining wall stabilizing steep Sahyadri terrain against monsoon erosion.',
-    image: '/assets/projects/facade-painting.jpg',
   },
   {
     id: 20,
@@ -284,7 +264,6 @@ export const LANDMARK_WORKS: ProjectWork[] = [
     unit: 'km',
     location: 'JNV Campus',
     scopeNote: '3-kilometre perimeter security compound wall (1.50 m height) with structural pillars and expansion joints enclosing the school campus.',
-    image: '/assets/projects/after-villa-1.jpg',
   },
 ];
 
